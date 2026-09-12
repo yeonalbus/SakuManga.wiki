@@ -3,7 +3,7 @@
 官方分发方式仍是 Windows 单文件 SakuManga.exe（双击即用）；  
 Docker 部署适合 NAS / 群晖 / 威联通 / Linux 服务器等长期运行场景，等价于 SakuManga.exe --headless 纯后端模式。  
 
-Q: 怎么用 Docker 部署？
+# Q: 怎么用 Docker 部署？
 
 后端是纯 Go + 内嵌前端（backend/webui/dist 已随仓库维护），默认监听 0.0.0.0:8081，非 Windows 平台托盘为无操作实现，因此可以静态编译为一个小体积镜像——构建阶段不需要 Node。
 
