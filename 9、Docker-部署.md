@@ -3,7 +3,7 @@
 官方分发方式仍是 Windows 单文件 SakuManga.exe（双击即用）；  
 Docker 部署适合 NAS / 群晖 / 威联通 / Linux 服务器等长期运行场景，等价于 SakuManga.exe --headless 纯后端模式。  
 
-# Q: 怎么用 Docker 部署？
+**Q: 怎么用 Docker 部署？**
 
 后端是纯 Go + 内嵌前端（backend/webui/dist 已随仓库维护），默认监听 0.0.0.0:8081，非 Windows 平台托盘为无操作实现，因此可以静态编译为一个小体积镜像——构建阶段不需要 Node。
 
@@ -74,7 +74,7 @@ services:
 ```
 
 
-Q: Docker 部署要注意什么？
+**Q: Docker 部署要注意什么？**
 
 1. 数据持久化：manga.db（含 SQLite 的 -wal / -shm 文件）、config.json、data/（标签库缓存）、logs/ 全部落在挂载卷 /app 里，删除 / 重建容器不丢数据。不要把数据目录里的文件单独挂载（例如只挂 manga.db 单文件），否则 SQLite 的 -wal 文件留在容器层，重建容器可能丢数据；整目录挂载最稳。  
 2. 升级：重新 docker build 后 docker rm -f sakumanga 再执行一次上面的 docker run（数据保留），或 docker compose up -d --build。新版本号对应的镜像 tag 可自行调整（如 sakumanga:2.1.0 → 2.2.0）。  
